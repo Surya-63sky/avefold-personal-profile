@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f2ed">
+  <meta name="description" content="Surya Prakash — Software Engineer and Backend Developer.">
+  <title>Surya Prakash — Software Engineer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f3f2ed;
+      --surface: #fbfaf7;
+      --surface-raised: #fffefa;
+      --ink: #202a26;
+      --muted: #68736d;
+      --faint: #626e67;
+      --line: #dedfd7;
+      --accent: #356b57;
+      --accent-hover: #285540;
+      --accent-soft: #e7eee8;
+      --hero: #1f302b;
+      --hero-ink: #f7f6ef;
+      --hero-muted: #c0cbc4;
+      --shadow: 0 28px 80px rgba(35, 45, 39, .09);
+      --focus: #3f8c6e;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #111714;
+      --surface: #171f1b;
+      --surface-raised: #1d2621;
+      --ink: #edf1ec;
+      --muted: #b0bcb4;
+      --faint: #8c9990;
+      --line: #303b34;
+      --accent: #9bc8ad;
+      --accent-hover: #b3dbc2;
+      --accent-soft: #24382d;
+      --hero: #202e28;
+      --hero-ink: #f2f5ef;
+      --hero-muted: #bbc9bf;
+      --shadow: 0 28px 80px rgba(0, 0, 0, .3);
+      --focus: #9bc8ad;
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 320px; background: var(--page); }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: clamp(20px, 5vw, 66px) 22px;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      background: var(--page);
+      color: var(--ink);
+      font-family: Inter, "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color .24s ease, color .24s ease;
+    }
+    button, a { font: inherit; }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+    .page-wrap { width: min(100%, 1010px); }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      margin: 0 3px 17px;
+      color: var(--muted);
+      font-size: .76rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .wordmark { display: flex; align-items: center; gap: 10px; font-weight: 750; color: var(--ink); }
+    .wordmark-mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: var(--accent); color: #fff; font-size: .72rem; letter-spacing: -.04em; }
+    .topbar-right { display: flex; align-items: center; gap: 20px; }
+    .availability { display: inline-flex; align-items: center; gap: 8px; letter-spacing: .08em; }
+    .availability::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #75a982; box-shadow: 0 0 0 3px color-mix(in srgb, #75a982 16%, transparent); }
+    .theme-toggle {
+      min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      border: 1px solid var(--line); border-radius: 999px; padding: 0 14px;
+      background: var(--surface); color: var(--ink); cursor: pointer;
+      font-size: .82rem; font-weight: 650; letter-spacing: 0; text-transform: none;
+      transition: border-color .18s ease, background .18s ease, transform .18s ease;
+    }
+    .theme-toggle:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .theme-icon { font-size: 1rem; line-height: 1; color: var(--accent); }
+    .profile {
+      display: grid; grid-template-columns: minmax(290px, .83fr) minmax(0, 1.35fr);
+      min-height: 560px; overflow: hidden; border: 1px solid var(--line); border-radius: 22px;
+      background: var(--surface); box-shadow: var(--shadow);
+    }
+    .identity {
+      position: relative; display: flex; flex-direction: column; justify-content: space-between;
+      min-width: 0; padding: clamp(27px, 4vw, 43px); overflow: hidden;
+      background: var(--hero); color: var(--hero-ink);
+    }
+    .identity::after {
+      content: ""; position: absolute; width: 250px; height: 250px; right: -132px; top: 36px;
+      border: 1px solid rgba(202, 224, 209, .16); border-radius: 50%;
+      box-shadow: 0 0 0 25px rgba(202, 224, 209, .035), 0 0 0 53px rgba(202, 224, 209, .025);
+      pointer-events: none;
+    }
+    .identity-label, .eyebrow { font-size: .69rem; font-weight: 700; text-transform: uppercase; letter-spacing: .17em; }
+    .identity-label { color: var(--hero-muted); }
+    .portrait {
+      width: 106px; height: 106px; margin: auto 0 28px; display: grid; place-items: center;
+      border: 1px solid rgba(240, 245, 237, .27); border-radius: 50%;
+      background: linear-gradient(145deg, rgba(208, 226, 212, .17), rgba(208, 226, 212, .035));
+      color: #dae8dc; font-family: Georgia, "Times New Roman", serif; font-size: 2.25rem; letter-spacing: -.08em;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.1);
+    }
+    h1 { max-width: 390px; margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.5rem, 5vw, 3.55rem); font-weight: 400; line-height: 1.02; letter-spacing: -.055em; }
+    .role { margin: 17px 0 0; color: var(--hero-muted); font-size: .98rem; line-height: 1.5; }
+    .identity-bottom { margin-top: 39px; padding-top: 20px; border-top: 1px solid rgba(239, 245, 236, .17); color: var(--hero-muted); font-size: .82rem; line-height: 1.6; }
+    .details { min-width: 0; padding: clamp(28px, 4.5vw, 52px) clamp(26px, 5vw, 57px); }
+    .intro { padding-bottom: 27px; border-bottom: 1px solid var(--line); }
+    .eyebrow { margin: 0 0 13px; color: var(--accent); }
+    .intro h2 { max-width: 540px; margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.55rem, 3.2vw, 2.15rem); font-weight: 400; line-height: 1.24; letter-spacing: -.035em; }
+    .intro-copy { max-width: 560px; margin: 15px 0 0; color: var(--muted); font-size: .96rem; line-height: 1.75; }
+    .section { padding: 25px 0 0; }
+    .section-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 15px; }
+    .section-head h3 { margin: 0; font-size: .78rem; font-weight: 750; text-transform: uppercase; letter-spacing: .14em; }
+    .section-index { color: var(--faint); font-size: .7rem; font-variant-numeric: tabular-nums; }
+    .strengths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 22px; margin: 0; padding: 0; list-style: none; }
+    .strengths li { min-width: 0; display: flex; align-items: flex-start; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .87rem; line-height: 1.45; }
+    .strengths li::before { content: "↗"; flex: 0 0 auto; color: var(--accent); font-size: .8rem; }
+    .skills { display: flex; flex-wrap: wrap; gap: 9px; }
+    .skill { border: 1px solid var(--line); border-radius: 7px; padding: 8px 12px; background: var(--surface-raised); color: var(--ink); font-size: .84rem; font-weight: 650; transition: border-color .18s ease, transform .18s ease; }
+    .skill:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .contact { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 27px; padding: 17px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-raised); }
+    .contact-copy { min-width: 0; }
+    .contact-label { display: block; margin-bottom: 5px; color: var(--muted); font-size: .69rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; }
+    .email { color: var(--ink); font-size: .88rem; line-height: 1.45; overflow-wrap: anywhere; text-decoration-color: transparent; text-underline-offset: 3px; transition: color .18s ease, text-decoration-color .18s ease; }
+    .email:hover { color: var(--accent); text-decoration: underline; text-decoration-color: currentColor; }
+    .copy-button { flex: 0 0 auto; min-height: 40px; border: 0; border-radius: 8px; padding: 0 13px; background: var(--accent); color: #fff; cursor: pointer; font-size: .8rem; font-weight: 700; transition: background .18s ease, transform .18s ease; }
+    :root[data-theme="dark"] .copy-button { color: #15231b; }
+    .copy-button:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .copy-button:active { transform: translateY(0); }
+    .copy-status { min-height: 1.25em; margin: 8px 0 0; color: var(--accent); font-size: .8rem; }
+    .copy-status[data-state="error"] { color: #b14d43; }
+    :root[data-theme="dark"] .copy-status[data-state="error"] { color: #f0a097; }
+    footer { display: flex; justify-content: space-between; gap: 14px; margin: 17px 3px 0; color: var(--faint); font-size: .73rem; }
+    @media (max-width: 760px) {
+      body { padding: 28px 18px; }
+      .profile { grid-template-columns: minmax(0, 1fr); }
+      .identity { min-height: 330px; }
+      .identity::after { right: -105px; top: 35px; }
+      .portrait { width: 82px; height: 82px; margin-top: 49px; margin-bottom: 20px; font-size: 1.85rem; }
+      .identity-bottom { margin-top: 27px; }
+      .details { padding: 32px clamp(24px, 7vw, 48px) 36px; }
+    }
+    @media (max-width: 480px) {
+      body { padding: 17px 13px; }
+      .topbar { margin: 0 2px 13px; font-size: .65rem; letter-spacing: .09em; flex-wrap: wrap; row-gap: 10px; }
+      .topbar-right { gap: 10px; }
+      .availability { gap: 6px; }
+      .theme-toggle { min-height: 38px; padding: 0 11px; gap: 7px; font-size: .77rem; }
+      .wordmark { gap: 7px; }
+      .wordmark-mark { width: 25px; height: 25px; }
+      .profile { border-radius: 17px; }
+      .identity { min-height: 310px; padding: 25px; }
+      .identity-bottom { font-size: .77rem; }
+      .details { padding: 28px 22px 30px; }
+      .strengths { grid-template-columns: minmax(0, 1fr); }
+      .strengths li { padding: 9px 0; }
+      .contact { align-items: flex-start; flex-direction: column; }
+      .copy-button { width: 100%; }
+      footer { font-size: .68rem; flex-wrap: wrap; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-wrap" aria-labelledby="profile-name">
+    <header class="topbar">
+      <div class="wordmark"><span class="wordmark-mark" aria-hidden="true">SP</span><span>Profile / 01</span></div>
+      <div class="topbar-right">
+        <span class="availability">Open to conversation</span>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">
+          <span class="theme-icon" id="theme-icon" aria-hidden="true">◐</span><span id="theme-label">Dark</span>
+        </button>
+      </div>
+    </header>
+    <article class="profile">
+      <section class="identity" aria-label="Profile identity">
+        <div class="identity-label">Software / Systems</div>
+        <div>
+          <div class="portrait" aria-hidden="true">SP</div>
+          <h1 id="profile-name">Surya<br>Prakash</h1>
+          <p class="role">Software Engineer<br>Backend Developer</p>
+        </div>
+        <div class="identity-bottom">Thoughtful engineering for dependable systems.</div>
+      </section>
+      <div class="details">
+        <section class="intro" aria-labelledby="about-heading">
+          <p class="eyebrow">A little about my work</p>
+          <h2 id="about-heading">Building the foundations that make products work.</h2>
+          <p class="intro-copy">I build backend systems, REST APIs, and database-driven applications, with a focus on clear interfaces and dependable behavior. I also work on cloud integrations and the production debugging that keeps services useful in the real world.</p>
+        </section>
+        <section class="section" aria-labelledby="strengths-heading">
+          <div class="section-head"><h3 id="strengths-heading">Areas of focus</h3><span class="section-index">01 — 05</span></div>
+          <ul class="strengths">
+            <li>Backend engineering</li>
+            <li>API design &amp; development</li>
+            <li>Database architecture</li>
+            <li>Cloud integrations</li>
+            <li>Production debugging &amp; problem-solving</li>
+          </ul>
+        </section>
+        <section class="section" aria-labelledby="skills-heading">
+          <div class="section-head"><h3 id="skills-heading">Tools of the trade</h3><span class="section-index">Core stack</span></div>
+          <div class="skills" aria-label="Technical skills">
+            <span class="skill">Python</span><span class="skill">Java</span><span class="skill">PostgreSQL</span>
+          </div>
+        </section>
+        <section class="contact" aria-label="Contact by email">
+          <div class="contact-copy">
+            <span class="contact-label">Get in touch</span>
+            <a class="email" id="email-link" href="mailto:prakashsolai777@gmail.com">prakashsolai777@gmail.com</a>
+          </div>
+          <button class="copy-button" id="copy-email" type="button" aria-label="Copy email address">Copy email</button>
+        </section>
+        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+      </div>
+    </article>
+    <footer><span>Surya Prakash</span><span>Software Engineer · Backend</span></footer>
+  </main>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeButton = document.getElementById('theme-toggle');
+      const themeLabel = document.getElementById('theme-label');
+      const themeIcon = document.getElementById('theme-icon');
+      const copyButton = document.getElementById('copy-email');
+      const emailLink = document.getElementById('email-link');
+      const copyStatus = document.getElementById('copy-status');
+      const storageKey = 'surya-profile-theme';
+
+      function readSavedTheme() {
+        try { return localStorage.getItem(storageKey); }
+        catch (_) { return null; }
+      }
+      function saveTheme(theme) {
+        try { localStorage.setItem(storageKey, theme); }
+        catch (_) { /* Theme still works for this page view when storage is unavailable. */ }
+      }
+      function setTheme(theme) {
+        const isDark = theme === 'dark';
+        root.dataset.theme = isDark ? 'dark' : 'light';
+        themeButton.setAttribute('aria-pressed', String(isDark));
+        themeButton.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} theme`);
+        themeLabel.textContent = isDark ? 'Light' : 'Dark';
+        themeIcon.textContent = isDark ? '☼' : '◐';
+        document.querySelector('meta[name="theme-color"]').content = isDark ? '#111714' : '#f3f2ed';
+      }
+
+      const savedTheme = readSavedTheme();
+      const systemTheme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      setTheme(savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : systemTheme);
+      themeButton.addEventListener('click', () => {
+        const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        setTheme(nextTheme);
+        saveTheme(nextTheme);
+      });
+
+      async function copyEmail() {
+        const email = emailLink.textContent.trim();
+        copyStatus.removeAttribute('data-state');
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            try {
+              await navigator.clipboard.writeText(email);
+              copyStatus.textContent = 'Email address copied to clipboard.';
+              return;
+            } catch (_) {
+              // Some browsers expose the Clipboard API but deny writes; try the legacy fallback.
+            }
+          }
+          {
+            const helper = document.createElement('textarea');
+            helper.value = email;
+            helper.setAttribute('readonly', '');
+            helper.style.position = 'fixed';
+            helper.style.opacity = '0';
+            helper.style.pointerEvents = 'none';
+            const previousFocus = document.activeElement;
+            let copied = false;
+            try {
+              document.body.appendChild(helper);
+              helper.select();
+              copied = document.execCommand('copy');
+            } finally {
+              helper.remove();
+              if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
+            }
+            if (!copied) throw new Error('Clipboard copy was declined');
+          }
+          copyStatus.textContent = 'Email address copied to clipboard.';
+        } catch (_) {
+          copyStatus.dataset.state = 'error';
+          copyStatus.textContent = 'Could not copy automatically. Select and copy the email address above.';
+        }
+      }
+      copyButton.addEventListener('click', copyEmail);
+    })();
+  </script>
+</body>
+</html>
+
+
+
